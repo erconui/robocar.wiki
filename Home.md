@@ -18,10 +18,8 @@ I found that the  Rasberry Pi was too slow for my needs so I replaced the raspbe
 The eMMC 64GB module is where the OS for the odroid is installed. This is better than using an SD card because it doesn’t have the same vulnerabilities to a power outage that an SD card has. The adapter is required to flash the OS img onto the eMMC module allowing the use of an SD card reader. 
 
 ## Operating System Set Up
-The first OS I used was the standard ubuntu image offered by the Odroid manufacturers. Unfortunately that image didn’t come with the the kernel headers so installing a kernel driver was impossible. The EP-AC1607 required the rtl8812 driver to function, and while the robocar would not require wireless once it was fully functional it would be required during the design and debugging phases. I tried multiple ubuntu images from the manufacturers but none of those worked so instead I tried the Armbian ubuntu based image. This image came with the rtl8812 driver preinstalled so the adapter configuration was fairly straightforward.
-1. Armbian-config
-2. networking
-3. Advanced
+The first OS I used was the standard ubuntu image offered by the Odroid manufacturers. Unfortunately that image didn’t come with the the kernel headers so installing a kernel driver was impossible. The EP-AC1607 required the rtl8812 driver to function, and while the robocar would not require wireless once it was fully functional it would be required during the design and debugging phases. I tried multiple ubuntu images from the manufacturers but none of those worked so instead I tried the Armbian ubuntu based image. This image came with the rtl8812 driver preinstalled so the adapter configuration was fairly straightforward. Simply type sudo armbian-config into the command line and follow the prompts for networking.
+
 # Controller Design
 ## Controller Interface
 Before Implementing any sort of autopilot a manual control system needed to be built to replace the radio remote controller. This will create an interface for the autopilot system as well as ensure that a kill switch is available in the event that anything goes wrong. 
